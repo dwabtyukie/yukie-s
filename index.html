@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>For You 💙</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+font-family:'Fredoka',sans-serif;
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+height:100vh;
+overflow:hidden;
+}
+
+/* BLURRED BACKGROUND */
+
+.bg{
+position:fixed;
+width:100%;
+height:100%;
+background:url("background.jpg");
+background-size:cover;
+background-position:center;
+filter:blur(6px);
+z-index:-1;
+}
+
+/* PAGE SYSTEM */
+
+.page{
+display:none;
+height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+.active{
+display:flex;
+}
+
+/* PASSWORD BOX */
+
+.passwordBox{
+background:#4982a8;
+padding:40px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,0.25);
+text-align:center;
+}
+
+/* PASSWORD DISPLAY */
+
+#pass{
+margin-top:10px;
+font-size:22px;
+border:none;
+background:white;
+border-radius:15px;
+padding:10px;
+text-align:center;
+width:150px;
+}
+
+/* KEYPAD */
+
+.keypad{
+display:grid;
+grid-template-columns:repeat(3,70px);
+gap:15px;
+margin-top:25px;
+justify-content:center;
+}
+
+/* BUTTON STYLE */
+
+.key{
+background:#e6f6ff;
+border-radius:18px;
+padding:18px;
+font-size:20px;
+cursor:pointer;
+box-shadow:0 5px 10px rgba(0,0,0,0.2);
+transition:0.25s;
+}
+
+.key:hover{
+transform:scale(1.15);
+}
+
+/* BACK ARROW */
+
+.back{
+position:absolute;
+left:25px;
+top:50%;
+font-size:42px;
+color:rgb(49, 125, 196);
+cursor:pointer;
+transition:0.2s;
+}
+
+.back:hover{
+transform:scale(1.25);
+}
+
+/* 1. CENTER THE ENTIRE MENU ON THE PAGE */
+body {
+  margin: 0;
+  height: 100vh;      /* Takes up full height of the browser */
+  display: flex;
+  align-items: center;    /* Vertical center */
+  justify-content: center; /* Horizontal center */
+  background-color: #f0f8ff; /* Optional background color */
+}
+
+/* 2. THE MENU CONTAINER */
+.menu {
+  display: flex;
+  gap: 180px; /* Space between the two hearts */
+}
+
+/* 3. THE HEART SHAPE */
+.heart {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  background: #bfe9ff;
+  transform: rotate(-45deg);
+  cursor: pointer;
+  transition: 0.25s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.heart:hover {
+  transform: rotate(-45deg) scale(1.15);
+}
+
+.heart:before,
+.heart:after {
+  content: "";
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  background: #bfe9ff;
+  border-radius: 50%;
+  z-index: -1; /* Pushes the lobes behind the text */
+}
+
+.heart:before {
+  top: -65px;
+  left: 0;
+}
+
+.heart:after {
+  left: 65px;
+  top: 0;
+}
+
+/* 4. THE HEART TEXT */
+.heart span {
+  position: absolute;
+  transform: rotate(45deg); /* Counter-rotates text so it is upright */
+  font-size: 25px;
+  font-weight: 600;
+  color: #003366;
+  text-align: center;
+  width: 150px; /* Wider than the heart to prevent text wrapping */
+  z-index: 1;   /* Brings text to the very front */
+}
+ 
+
+/* LETTER BOX */
+
+.letterBox{
+width:420px;
+height:300px;
+background:rgb(108, 116, 224);
+border-radius:20px;
+padding:25px;
+overflow-y:scroll;
+box-shadow:0 8px 25px rgba(0,0,0,0.25);
+}
+
+/* QUESTION */
+
+.qButtons{
+display:flex;
+gap:50px;
+margin-top:30px;
+}
+
+.qBtn{
+background:#bfe9ff;
+border:none;
+border-radius:30px;
+padding:15px 40px;
+font-size:20px;
+cursor:pointer;
+box-shadow:0 6px 15px rgb(0, 0, 0);
+transition:0.25s;
+}
+
+.qBtn:hover{
+transform:scale(1.15);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<!-- PAGE 1 -->
+
+<div class="page active" id="page1">
+
+<div class="passwordBox">
+
+<h2>Enter password</h2>
+
+<input id="pass" type="password" readonly>
+
+<div class="keypad">
+
+<div class="key" onclick="add(1)">1</div>
+<div class="key" onclick="add(2)">2</div>
+<div class="key" onclick="add(3)">3</div>
+
+<div class="key" onclick="add(4)">4</div>
+<div class="key" onclick="add(5)">5</div>
+<div class="key" onclick="add(6)">6</div>
+
+<div class="key" onclick="add(7)">7</div>
+<div class="key" onclick="add(8)">8</div>
+<div class="key" onclick="add(9)">9</div>
+
+<div></div>
+
+<div class="key" onclick="add(0)">0</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- PAGE 2 -->
+
+<div class="page" id="page2">
+
+<div class="back" onclick="showPage('page1')">⬅</div>
+
+<div class="menu">
+
+<div class="heart" onclick="showPage('letterPage')">
+<span>Letter</span>
+</div>
+
+<div class="heart" onclick="showPage('questionPage')">
+<span>Question</span>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- LETTER PAGE -->
+
+<div class="page" id="letterPage">
+
+<div class="back" onclick="showPage('page2')">⬅</div>
+
+<div class="letterBox">
+
+<h2>To My Everything</h2>
+
+<p>
+Hey..
+I’ve been thinking a lot about what happened yesterday, and I really want to talk to you from my heart. If I said something that hurt you or made you upset, I am so sorry. It was never my intention to make you feel bad. Maybe it was just a misunderstanding, but even a small misunderstanding feels big to me when it comes to you. I don’t like when there is distance between us, even for a moment.
+Last night, I kept thinking about you. I couldn’t sleep well because you were on my mind the whole time. I kept replaying our conversation again and again, asking myself if I hurt you, and it made my heart feel heavy. When something feels wrong between us, I can’t ignore it. You are too important to me. I care about you too much to just sleep peacefully while knowing you might be upset with me.
+You are not just someone I love, you are my comfort, my happiness, and a big part of my life. When you are sad or angry with me, I feel it deeply. Your feelings matter to me.
+I don’t want to lose what we have over something small. Our relationship means too much to me to let misunderstanding come between us. If I was wrong, please forgive me. I know i am not perfect, but my love for you is real and sincere. I am always ready to talk, to explain, and to listen. I choose you, and I will always choose us.
+Please don’t let this come between us. I love you more than words can say, and I just want us to stay close and strong together. You mean everything to me. ❤️
+</p>
+
+</div>
+
+</div>
+
+
+<!-- QUESTION PAGE -->
+
+<div class="page" id="questionPage">
+
+<div class="back" onclick="showPage('page2')">⬅</div>
+
+<h2>Do you love me ?</h2>
+
+<div class="qButtons">
+
+<button class="qBtn" onclick="yes()">Yes</button>
+
+<button class="qBtn" id="no">No</button>
+
+</div>
+
+</div>
+
+
+<script>
+
+function showPage(page){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"))
+document.getElementById(page).classList.add("active")
+}
+
+let input=""
+
+function add(num){
+
+input+=num
+document.getElementById("pass").value=input
+
+if(input.length===4){
+
+if(input==="2111"){
+showPage("page2")
+}
+
+else{
+alert("wrong password babe, try again")
+input=""
+document.getElementById("pass").value=""
+}
+
+}
+
+}
+
+function yes(){
+alert("i love you more babe")
+}
+
+let no=document.getElementById("no")
+
+no.addEventListener("mouseover",()=>{
+
+let x=Math.random()*window.innerWidth
+let y=Math.random()*window.innerHeight
+
+no.style.position="absolute"
+no.style.left=x+"px"
+no.style.top=y+"px"
+
+})
+
+</script>
+
+</body>
+
+</html>
